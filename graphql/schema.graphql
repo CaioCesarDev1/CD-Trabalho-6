@@ -1,0 +1,91 @@
+# Schema GraphQL para Serviço de Streaming de Músicas
+
+type Usuario {
+  id: String!
+  nome: String!
+  idade: Int!
+  playlists: [Playlist!]!
+}
+
+type Musica {
+  id: String!
+  nome: String!
+  artista: String!
+  playlists: [Playlist!]!
+}
+
+type Playlist {
+  id: String!
+  nome: String!
+  usuarioId: String!
+  usuario: Usuario!
+  musicasIds: [String!]!
+  musicas: [Musica!]!
+}
+
+input UsuarioInput {
+  nome: String!
+  idade: Int!
+}
+
+input UsuarioUpdateInput {
+  nome: String
+  idade: Int
+}
+
+input MusicaInput {
+  nome: String!
+  artista: String!
+}
+
+input MusicaUpdateInput {
+  nome: String
+  artista: String
+}
+
+input PlaylistInput {
+  nome: String!
+  usuarioId: String!
+}
+
+input PlaylistUpdateInput {
+  nome: String
+  usuarioId: String
+}
+
+type Query {
+  # Usuários
+  usuario(id: String!): Usuario
+  usuarios: [Usuario!]!
+  
+  # Músicas
+  musica(id: String!): Musica
+  musicas: [Musica!]!
+  
+  # Playlists
+  playlist(id: String!): Playlist
+  playlists: [Playlist!]!
+  playlistsPorUsuario(usuarioId: String!): [Playlist!]!
+  musicasPorPlaylist(playlistId: String!): [Musica!]!
+  playlistsPorMusica(musicaId: String!): [Playlist!]!
+}
+
+type Mutation {
+  # Usuários
+  criarUsuario(input: UsuarioInput!): Usuario!
+  atualizarUsuario(id: String!, input: UsuarioUpdateInput!): Usuario
+  removerUsuario(id: String!): String!
+  
+  # Músicas
+  criarMusica(input: MusicaInput!): Musica!
+  atualizarMusica(id: String!, input: MusicaUpdateInput!): Musica
+  removerMusica(id: String!): String!
+  
+  # Playlists
+  criarPlaylist(input: PlaylistInput!): Playlist!
+  atualizarPlaylist(id: String!, input: PlaylistUpdateInput!): Playlist
+  adicionarMusicaAPlaylist(playlistId: String!, musicaId: String!): Playlist
+  removerMusicaDePlaylist(playlistId: String!, musicaId: String!): Playlist
+  removerPlaylist(id: String!): String!
+}
+
